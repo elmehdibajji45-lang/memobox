@@ -336,6 +336,8 @@ def test_curate_merge_review_deadline(
     assert store.open_mail(merged_id).valid_until == deadline
     assert store.get_index_entry(merged_id).valid_until == deadline
     assert store.open_mail(merged_id).status == "inbox"
+    assert store.open_mail("task-1").status == "inbox"
+    assert store.open_mail("task-2").status == "inbox"
 
 
 def test_curate_merge_deduplicates_repeated_ids(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
